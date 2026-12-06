@@ -513,10 +513,18 @@ function texts(){const t=tx();document.documentElement.lang=L==="zh"?"zh-CN":L;d
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // photos: the creature's lead image from English Wikipedia (Wikimedia Commons); author and licence are on the linked page
 const WIKI={"ins": "Housefly", "ant": "Ant", "bee": "Western honey bee", "kri": "Antarctic krill", "cop": "Calanus finmarchicus", "mite": "Oribatida", "spr": "Isotomidae", "anc": "Peruvian anchoveta", "bri": "Cyclothone", "lan": "Lanternfish", "mam": "House mouse", "bat": "Mexican free-tailed bat", "spa": "House sparrow", "sta": "Common starling", "swa": "Barn swallow", "hol": "Horned lark", "rbg": "Ring-billed gull", "glg": "Glaucous gull", "kit": "Black-legged kittiwake", "sot": "Sooty tern", "chb": "Broiler", "chl": "Chicken", "cow": "Nelore", "shp": "Sheep", "pig": "Domestic pig", "dog": "Free-ranging dog", "cat": "Cat", "ele": "African bush elephant", "blw": "Blue whale", "lion": "Lion", "tig": "Tiger", "pan": "Giant panda", "lab": "Labrador Retriever", "frb": "French Bulldog", "gol": "Golden Retriever", "gsd": "German Shepherd", "tpd": "Toy Poodle", "chi": "Chihuahua (dog breed)", "dac": "Dachshund", "bea": "Beagle", "shz": "Shih Tzu", "pom": "Pomeranian dog", "yor": "Yorkshire Terrier", "mal": "Maltese dog", "shi": "Shiba Inu", "mxd": "Mixed-breed dog", "scf": "Scottish Fold", "mun": "Munchkin cat", "rag": "Ragdoll", "mco": "Maine Coon", "bsh": "British Shorthair", "per": "Persian cat", "ash": "American Shorthair", "sia": "Siamese cat", "rat": "Brown rat", "blr": "Black rat", "wdm": "Wood mouse", "drm": "Peromyscus maniculatus", "mos": "Mosquito", "mid": "Chironomidae", "aph": "Aphid", "gbt": "Ground beetle", "ter": "Termite", "dap": "Daphnia", "rot": "Bdelloidea", "tar": "Tardigrade", "ang": "Aberdeen Angus", "wag": "Japanese Black", "hst": "Holstein Friesian cattle", "zeb": "Zebu", "zeb2": "Sanga cattle", "yel": "Zebu", "pg2": "Domestic pig", "pg3": "Domestic pig", "pg4": "Domestic pig", "pg5": "Domestic pig", "sh2": "Sheep", "sh3": "Merino", "sh4": "Sheep", "sh5": "Sheep", "lana": "Lanternfish", "lani": "Lanternfish", "lans": "Lanternfish", "bria": "Cyclothone", "brii": "Cyclothone", "bris": "Cyclothone", "mt2": "Trombidiformes", "mt3": "Mesostigmata", "sp2": "Entomobryidae", "sp3": "Sminthuridae", "rt2": "Brachionus", "cp2": "Oithona"},picCache={};
+const linkCache={};
+async function wlink(title,lang){if(lang==="en")return "";const k=title+"|"+lang;if(k in linkCache)return linkCache[k];
+  try{const j=await (await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=langlinks&llprop=url&lllang="+lang+"&titles="+encodeURIComponent(title))).json();
+    const pg=Object.values(j.query.pages)[0];linkCache[k]=(pg.langlinks&&pg.langlinks[0]&&pg.langlinks[0].url)||""}catch(e){linkCache[k]=""}
+  return linkCache[k]}
 async function pic(id){const f=$("pic"),im=$("picimg"),a=$("picsrc"),title=WIKI[id];
   if(!title){f.hidden=true;return}
   const url="https://en.wikipedia.org/wiki/"+encodeURIComponent(title.replace(/ /g,"_"));
-  f.hidden=false;a.href=url;a.textContent=tx().photo;if(f.dataset.id===id)return;f.dataset.id=id;im.hidden=true;im.removeAttribute("src");
+  f.hidden=false;a.href=url;a.textContent=tx().photo;
+  // link to the article in the player's language when it exists, else English
+  const lang=L;wlink(title,lang).then(u=>{if(f.dataset.id===id&&L===lang)a.href=u||url});
+  if(f.dataset.id===id)return;f.dataset.id=id;im.hidden=true;im.removeAttribute("src");
   try{if(!(id in picCache)){const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title.replace(/ /g,"_")));const j=await r.json();picCache[id]=(j.thumbnail&&j.thumbnail.source)||""}
     if(f.dataset.id===id&&picCache[id]){im.src=picCache[id];im.alt=title;im.hidden=false}}catch(e){picCache[id]=""}}
 function drawLog(){const el=$("llog");if(!el||!G)return;const t=tx();
