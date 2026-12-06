@@ -1,13 +1,9 @@
-# 人間になるまで / Until You're Human
+# Until You're Human
 
-地球にいる動物の推定個体数の割合でくじを引き、生まれた生き物の一生を生きるブラウザゲーム。人間に生まれるまで生まれ変わりを続けます。日本語・한국어・中文・English に対応。
+**Play: https://ishi4work.github.io/ningen-ni-naru-made/**
 
-- 公開URL: https://ishi4work.github.io/ningen-ni-naru-made/
-- ファイル: `index.html`（ゲーム本体、外部ライブラリなし）、`og.png`（リンクのプレビュー画像）
-- 個体数の出典と、どの値が粗い推定かはページ下部に記載しています。
+You are reborn as a random animal, drawn in proportion to how many of each live on Earth. Live its life, die, and draw again, until you are finally born human.
 
-ローカルで確認するには、このフォルダで次を実行して http://127.0.0.1:8765/ を開きます。
+Available in 日本語 · 한국어 · 中文 · English.
 
-```bash
-python3 -m http.server 8765
-```
+Population figures are rough estimates; the sources are listed at the bottom of the page. Animal photos come from Wikipedia (Wikimedia Commons).
