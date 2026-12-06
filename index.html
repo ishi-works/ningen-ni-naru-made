@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人間になるまで</title>
 <meta name="description" content="地球にいる動物の数の割合でくじを引き、その生き物の一生を生きる。人間に生まれるまで何回生まれ変わる？ 日本語・한국어・中文・English">
-<link rel="canonical" href="https://rishimot.github.io/ningen-ni-naru-made/">
+<link rel="canonical" href="https://ishi4work.github.io/ningen-ni-naru-made/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://rishimot.github.io/ningen-ni-naru-made/">
+<meta property="og:url" content="https://ishi4work.github.io/ningen-ni-naru-made/">
 <meta property="og:title" content="人間になるまで｜人間に生まれる確率は1/1,781億">
 <meta property="og:description" content="地球にいる動物の数の割合でくじを引き、その生き物の一生を生きる。あなたは何回生まれ変わったら人間になれる？">
-<meta property="og:image" content="https://rishimot.github.io/ningen-ni-naru-made/og.png">
+<meta property="og:image" content="https://ishi4work.github.io/ningen-ni-naru-made/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="人間になるまで｜人間に生まれる確率は1/1,781億">
 <meta name="twitter:description" content="あなたは何回生まれ変わったら人間になれる？">
-<meta name="twitter:image" content="https://rishimot.github.io/ningen-ni-naru-made/og.png">
+<meta name="twitter:image" content="https://ishi4work.github.io/ningen-ni-naru-made/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -442,7 +442,7 @@ function human(){
 }
 function topName(){let best=null;for(const s of S)if(s.id!=="hum"&&G.tally[s.id]&&(!best||G.tally[s.id]>G.tally[best.id]))best=s;return best?nm(best):"―"}
 // the link people open from a share; set it to the public address once the page is shared publicly
-const SHARE_URL="https://rishimot.github.io/ningen-ni-naru-made/";
+const SHARE_URL="https://ishi4work.github.io/ningen-ni-naru-made/";
 const SNS=[["line","LINE",(tx,u)=>`https://line.me/R/share?text=${encodeURIComponent(tx+"\n"+u)}`],["x","X",(tx,u)=>`https://x.com/intent/post?text=${encodeURIComponent(tx)}&url=${encodeURIComponent(u)}`],["threads","Threads",(tx,u)=>`https://www.threads.net/intent/post?text=${encodeURIComponent(tx+" "+u)}`],["fb","Facebook",(tx,u)=>`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`],["weibo","微博",(tx,u)=>`https://service.weibo.com/share/share.php?url=${encodeURIComponent(u)}&title=${encodeURIComponent(tx)}`]];
 const ORDER={ja:["line","x","threads","fb"],ko:["x","threads","fb","line"],zh:["weibo","x","fb"],en:["x","threads","fb","line"]};
 const shareText=()=>tx().share(big(G.n),nm(G.first||HUM),dur(G.days));

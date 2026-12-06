@@ -2,7 +2,7 @@
 
 地球にいる動物の推定個体数の割合でくじを引き、生まれた生き物の一生を生きるブラウザゲーム。人間に生まれるまで生まれ変わりを続けます。日本語・한국어・中文・English に対応。
 
-- 公開URL: https://rishimot.github.io/ningen-ni-naru-made/
+- 公開URL: https://ishi4work.github.io/ningen-ni-naru-made/
 - ファイル: `index.html`（ゲーム本体、外部ライブラリなし）、`og.png`（リンクのプレビュー画像）
 - 個体数の出典と、どの値が粗い推定かはページ下部に記載しています。
 
