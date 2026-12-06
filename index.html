@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人間になるまで</title>
+<meta name="description" content="地球にいる動物の数の割合でくじを引き、その生き物の一生を生きる。人間に生まれるまで何回生まれ変わる？ 日本語・한국어・中文・English">
+<link rel="canonical" href="https://rishimot.github.io/ningen-ni-naru-made/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rishimot.github.io/ningen-ni-naru-made/">
+<meta property="og:title" content="人間になるまで｜人間に生まれる確率は1/1,781億">
+<meta property="og:description" content="地球にいる動物の数の割合でくじを引き、その生き物の一生を生きる。あなたは何回生まれ変わったら人間になれる？">
+<meta property="og:image" content="https://rishimot.github.io/ningen-ni-naru-made/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="人間になるまで｜人間に生まれる確率は1/1,781億">
+<meta name="twitter:description" content="あなたは何回生まれ変わったら人間になれる？">
+<meta name="twitter:image" content="https://rishimot.github.io/ningen-ni-naru-made/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful but honest: a lottery of every animal alive, told with real estimates
+   IDEA a field guide's population ladder: every species on one log-scale ruler, your rebirths tallied beside it
+   PICTURE the current life as a big card with its life stages filling, beside the ladder of populations
+   COLOUR one world: deep moss ground, pale leaf ink, grass green bars, coral for you and for humans
+   TYPE Zen Maru Gothic 900 / Noto Sans KR / Noto Sans SC 900 for the big lines, same families for text
+   LAYOUT laptop: life card left, ladder right, ribbon of past lives under both; phone: card, buttons, ladder */
+:root{color-scheme:dark;--bg:#0f2a1f;--bg2:#163829;--bg3:#1f4a37;--ink:#eef6e8;--mute:#a9c4b2;--bar:#5fbf7f;--acc:#ff6b4a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","Noto Sans KR","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+html:lang(ko) body{font-family:"Noto Sans KR","Zen Maru Gothic",sans-serif}
+html:lang(zh-CN) body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+html:lang(en) body{font-family:"Zen Maru Gothic",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
+.sub{color:var(--mute);margin:6px 0 0;max-width:34em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs button{padding:0 12px}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--bg3);background:var(--bg2);color:var(--ink);padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--bar)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:900;padding:0 26px}
+button:disabled{opacity:.45;cursor:default}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.card{background:var(--bg2);border-radius:22px;padding:clamp(18px,3vw,30px);position:relative;overflow:hidden}
+.count{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.count b{color:var(--ink);font-size:20px}
+.sp{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:8px 0 6px;text-wrap:balance}
+.sp.human{color:var(--acc)}
+.odds{display:inline-block;background:var(--bg3);border-radius:999px;padding:4px 14px;font-size:14px;white-space:nowrap}
+.stages{display:grid;gap:10px;margin:22px 0 14px}
+.st{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.st .tr{height:14px;border-radius:7px;background:var(--bg);overflow:hidden;position:relative}
+.st .tr i{position:absolute;inset:0 auto 0 0;width:0;background:var(--bar);border-radius:7px;transition:width var(--dur,.45s) linear}
+.st.dead .tr i{background:var(--acc)}
+.st span:first-child{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story{min-height:3.4em;font-size:17px;margin:6px 0 4px}
+.lived{color:var(--mute);font-size:14px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ladder h2,.ribbon h2{font-size:18px;margin:0 0 4px;font-weight:900}
+.note{color:var(--mute);font-size:13px;margin:0 0 12px}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14px;padding:3px 6px;border-radius:8px}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .b{height:10px;border-radius:5px;background:var(--bar);opacity:.75}
+.row .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.row.h .b{background:var(--acc);opacity:1}
+.row.h .nm{color:var(--acc);font-weight:700}
+.row.cur{background:var(--bg3)}
+.row.cur .b{opacity:1}
+.tally{font-size:12px;color:var(--gold);display:block}
+.ribbon{margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:3px}
+.chips i{width:12px;height:12px;border-radius:3px;background:var(--bar)}
+.chips i.h{background:var(--acc)}
+.end{display:none;margin-top:22px;background:var(--ink);color:var(--bg);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.end h2{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 10px;font-weight:900}
+.big{font-size:clamp(44px,8vw,80px);font-weight:900;line-height:1;color:#c2381f;font-variant-numeric:tabular-nums;margin:8px 0}
+.end p{margin:0 0 10px;max-width:40em}
+.end button{background:var(--bg);color:var(--ink)}
+.end button.go{background:var(--acc);color:#fff}
+.endgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start}
+.share{margin-top:18px}
+.share h3{font-size:16px;margin:0 0 8px;font-weight:900}
+.sns{display:flex;flex-wrap:wrap;gap:8px}
+.sns a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;background:#333}
+.sns a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sns a[data-s=line]{background:#06c755}.sns a[data-s=x]{background:#111}.sns a[data-s=threads]{background:#222}.sns a[data-s=fb]{background:#1877f2}.sns a[data-s=weibo]{background:#e6162d}
+.cardimg{width:100%;max-width:420px;border-radius:16px;display:block;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.hint{font-size:13px;color:#4b5d52;margin:8px 0 0}
+@media(max-width:820px){.endgrid{grid-template-columns:minmax(0,1fr)}}
+.foot{color:var(--mute);font-size:13px;margin-top:28px;max-width:60em}
+@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+.sp{animation:pop .35s ease-out}
+@media(prefers-reduced-motion:reduce){.sp{animation:none}.st .tr i{transition:none}}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.6em;gap:6px}.st{grid-template-columns:5.2em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1 id="t1">人間になるまで</h1>
+    <p class="sub" id="t2"></p>
+  </div>
+  <div class="tools">
+    <span class="langs" role="group" aria-label="Language"><button data-l="ja" lang="ja">日本語</button><button data-l="ko" lang="ko">한국어</button><button data-l="zh" lang="zh-CN">中文</button><button data-l="en" lang="en">English</button></span>
+    <label for="mode" class="sr" style="position:absolute;left:-9999px">mode</label>
+    <select id="mode"></select>
+  </div>
+</header>
+<div class="main">
+  <section class="card" aria-live="polite">
+    <div class="count" id="count"></div>
+    <div class="sp" id="sp"></div>
+    <span class="odds" id="odds"></span>
+    <div class="stages" id="stages"></div>
+    <p class="story" id="story"></p>
+    <p class="lived" id="lived"></p>
+    <div class="btns">
+      <button class="go" id="next"></button>
+      <button id="auto"></button>
+      <button id="skip"></button>
+    </div>
+  </section>
+  <section class="ladder">
+    <h2 id="lt"></h2>
+    <p class="note" id="ln"></p>
+    <div class="rows" id="rows"></div>
+  </section>
+</div>
+<section class="end" id="end">
+  <div class="endgrid">
+    <div>
+      <h2 id="eh"></h2>
+      <div class="big" id="ebig"></div>
+      <p id="ep"></p>
+      <p id="eh2" style="font-size:14px"></p>
+      <div class="share"><h3 id="sh"></h3><div class="sns" id="sns"></div></div>
+      <div class="btns"><button class="go" id="again"></button><button id="copy"></button></div>
+    </div>
+    <div><img class="cardimg" id="cardimg" alt=""><p class="hint" id="hint"></p></div>
+  </div>
+</section>
+<section class="ribbon">
+  <h2 id="rt"></h2>
+  <p class="note" id="rn"></p>
+  <div class="chips" id="chips"></div>
+</section>
+<p class="foot" id="foot"></p>
+</div>
+<script>
+{
+// st: [days, survival] per stage (survival 0 = last stage, lived to the end)
+// t: per language "label|survived text|death text;..." (last stage has no death text)
+const S=[
+ {id:"nem",v:0,pop:4.4e20,n:{ja:"土の線虫",ko:"흙 선충",zh:"土壤线虫",en:"Soil nematode"},st:[[3,.6],[10,.4],[20,0]],t:{
+  ja:"卵|卵からかえりました。|卵のまま土にのまれました。;幼虫|土の中を泳ぎまわりました。|カビの罠にかかりました。;成虫|土の中で卵を産み、寿命を迎えました。",
+  ko:"알|알에서 깨어났습니다.|알인 채로 흙에 묻혔습니다.;유충|흙 속을 헤엄쳐 다녔습니다.|곰팡이 덫에 걸렸습니다.;성충|흙 속에서 알을 낳고 수명을 다했습니다.",
+  zh:"卵|从卵中孵化了。|还是卵的时候就被泥土吞没了。;幼虫|在泥土里四处游动。|落入了真菌的陷阱。;成虫|在泥土里产下卵，走完了一生。",
+  en:"Egg|You hatched.|You never hatched, lost in the soil.;Larva|You swam through the soil.|You were caught in a fungal trap.;Adult|You laid eggs in the soil and lived out your life."}},
+ {id:"ins",v:0,pop:1e19,n:{ja:"昆虫（ハエ・甲虫など）",ko:"곤충(파리·딱정벌레 등)",zh:"昆虫（苍蝇、甲虫等）",en:"Insect (flies, beetles…)"},st:[[7,.3],[20,.25],[25,0]],t:{
+  ja:"卵|卵からかえりました。|卵のうちにアリに運ばれました。;幼虫|葉を食べて大きくなりました。|クモの巣にかかりました。;成虫|夕暮れの空を飛び、寿命を迎えました。",
+  ko:"알|알에서 깨어났습니다.|알일 때 개미에게 옮겨졌습니다.;유충|잎을 먹고 자랐습니다.|거미줄에 걸렸습니다.;성충|저녁 하늘을 날다가 수명을 다했습니다.",
+  zh:"卵|从卵中孵化了。|还是卵的时候被蚂蚁搬走了。;幼虫|吃着叶子长大了。|落入了蜘蛛网。;成虫|在黄昏的天空中飞翔，走完了一生。",
+  en:"Egg|You hatched.|An ant carried you off as an egg.;Larva|You grew up eating leaves.|You were caught in a spider web.;Adult|You flew in the evening sky and lived out your life."}},
+ {id:"ant",v:0,pop:2e16,n:{ja:"アリ",ko:"개미",zh:"蚂蚁",en:"Ant"},st:[[14,.7],[14,.8],[300,0]],t:{
+  ja:"卵|卵からかえりました。|卵のまま育ちませんでした。;幼虫|仲間に世話をされて育ちました。|巣が水につかりました。;働きアリ|巣のために働きつづけ、寿命を迎えました。",
+  ko:"알|알에서 깨어났습니다.|알인 채로 자라지 못했습니다.;유충|동료들의 돌봄을 받으며 자랐습니다.|둥지가 물에 잠겼습니다.;일개미|둥지를 위해 일하다 수명을 다했습니다.",
+  zh:"卵|从卵中孵化了。|没能从卵里长大。;幼虫|在同伴的照顾下长大了。|蚁巢被水淹没了。;工蚁|为蚁巢辛勤工作，走完了一生。",
+  en:"Egg|You hatched.|You never grew out of the egg.;Larva|Your sisters fed and raised you.|The nest flooded.;Worker|You worked for the colony until the end of your life."}},
+ {id:"bee",v:0,pop:2e12,n:{ja:"ミツバチ",ko:"꿀벌",zh:"蜜蜂",en:"Honeybee"},st:[[3,.9],[9,.9],[21,.95],[21,0]],t:{
+  ja:"卵|卵からかえりました。|卵のまま育ちませんでした。;幼虫|ロイヤルゼリーをもらって育ちました。|ダニに弱らされました。;内勤|巣の中で子どもたちを世話しました。|巣の病気にかかりました。;外勤|花の蜜を運びつづけ、羽がすり切れて一生を終えました。",
+  ko:"알|알에서 깨어났습니다.|알인 채로 자라지 못했습니다.;유충|로열젤리를 먹고 자랐습니다.|진드기에 시달렸습니다.;내근|둥지 안에서 아기들을 돌봤습니다.|둥지의 병에 걸렸습니다.;외근|꿀을 나르다 날개가 닳아 생을 마쳤습니다.",
+  zh:"卵|从卵中孵化了。|没能从卵里长大。;幼虫|吃着蜂王浆长大了。|被螨虫折磨得很虚弱。;内勤|在蜂巢里照顾幼虫。|染上了蜂巢里的疾病。;外勤|不停地采蜜，直到翅膀磨破，走完了一生。",
+  en:"Egg|You hatched.|You never grew out of the egg.;Larva|You were raised on royal jelly.|Mites weakened you.;Hive work|You cared for the young inside the hive.|A hive disease took you.;Foraging|You carried nectar until your wings wore out."}},
+ {id:"kri",v:0,pop:4e14,n:{ja:"ナンキョクオキアミ",ko:"남극크릴",zh:"南极磷虾",en:"Antarctic krill"},st:[[120,.05],[365,.3],[1500,0]],t:{
+  ja:"幼生|冷たい海を漂って育ちました。|漂ううちに魚に食べられました。;若い|大きな群れに加わりました。|クジラの群れに飲み込まれました。;成体|南極の海で寿命を迎えました。",
+  ko:"유생|차가운 바다를 떠다니며 자랐습니다.|떠다니다 물고기에게 먹혔습니다.;어린 시기|큰 무리에 합류했습니다.|고래 떼에게 삼켜졌습니다.;성체|남극 바다에서 수명을 다했습니다.",
+  zh:"幼体|在冰冷的海里漂流长大。|漂流时被鱼吃掉了。;少年|加入了庞大的虾群。|被鲸群吞了下去。;成体|在南极的海里走完了一生。",
+  en:"Larva|You drifted and grew in the icy sea.|A fish ate you as you drifted.;Juvenile|You joined a huge swarm.|A pod of whales swallowed you.;Adult|You lived out your life in the Southern Ocean."}},
+ {id:"fish",v:1,sea:1,pop:3.5e12,n:{ja:"そのほかの魚（イワシ・タラなど）",ko:"그 밖의 물고기(정어리·대구 등)",zh:"其他鱼类（沙丁鱼、鳕鱼等）",en:"Other fish (sardines, cod…)"},st:[[5,.1],[60,.02],[700,.3],[1800,0]],t:{
+  ja:"卵|卵からかえりました。|卵のうちにほかの魚に食べられました。;稚魚|岩かげで生きのびました。|大きな魚に食べられました。;若魚|群れで海を回遊しました。|漁網にかかりました。;成魚|卵を残し、海で寿命を迎えました。",
+  ko:"알|알에서 깨어났습니다.|알일 때 다른 물고기에게 먹혔습니다.;치어|바위 그늘에서 살아남았습니다.|큰 물고기에게 먹혔습니다.;어린 물고기|무리 지어 바다를 돌아다녔습니다.|그물에 걸렸습니다.;다 자란 물고기|알을 남기고 바다에서 수명을 다했습니다.",
+  zh:"卵|从卵中孵化了。|还是卵的时候被别的鱼吃掉了。;鱼苗|躲在岩石后面活了下来。|被大鱼吃掉了。;幼鱼|跟着鱼群在海里洄游。|落入了渔网。;成鱼|留下了卵，在海里走完了一生。",
+  en:"Egg|You hatched.|Another fish ate you as an egg.;Fry|You survived in the shadow of the rocks.|A bigger fish ate you.;Juvenile|You roamed the sea with your school.|You were caught in a net.;Adult|You left eggs behind and lived out your life at sea."}},
+ {id:"mam",v:1,pop:4.3e10,n:{ja:"野ネズミ",ko:"들쥐",zh:"田鼠",en:"Field mouse"},st:[[21,.7],[60,.4],[300,0]],t:{
+  ja:"巣の中|目が開き、巣の外へ出ました。|巣ごとヘビに襲われました。;若い|自分のなわばりを見つけました。|フクロウにつかまりました。;大人|何度も子を育て、冬に一生を終えました。",
+  ko:"둥지 안|눈을 뜨고 둥지 밖으로 나왔습니다.|둥지째 뱀에게 습격당했습니다.;어린 시기|자기 영역을 찾았습니다.|올빼미에게 잡혔습니다.;어른|여러 번 새끼를 키우고 겨울에 생을 마쳤습니다.",
+  zh:"巢中|睁开眼睛，走出了巢穴。|整个巢被蛇袭击了。;少年|找到了自己的领地。|被猫头鹰抓走了。;成年|养育了好几窝孩子，在冬天走完了一生。",
+  en:"In the nest|Your eyes opened and you left the nest.|A snake raided the nest.;Young|You found a territory of your own.|An owl caught you.;Adult|You raised several litters and died in winter."}},
+ {id:"brd",v:1,pop:4.6e10,n:{ja:"そのほかの野鳥",ko:"그 밖의 들새",zh:"其他野鸟",en:"Other wild birds"},st:[[14,.6],[16,.6],[335,.35],[1100,0]],t:{
+  ja:"卵|卵からかえりました。|カラスに巣を荒らされました。;ひな|はじめて空を飛びました。|巣から落ちてしまいました。;1年目|はじめての冬を越えました。|冬を越せませんでした。;成鳥|毎年ひなを育て、静かに一生を終えました。",
+  ko:"알|알에서 깨어났습니다.|까마귀가 둥지를 덮쳤습니다.;새끼|처음으로 하늘을 날았습니다.|둥지에서 떨어지고 말았습니다.;첫해|첫 겨울을 넘겼습니다.|겨울을 넘기지 못했습니다.;어른 새|해마다 새끼를 키우고 조용히 생을 마쳤습니다.",
+  zh:"卵|从卵中孵化了。|乌鸦捣毁了鸟巢。;雏鸟|第一次飞上了天空。|从巢里掉了下去。;第一年|熬过了第一个冬天。|没能熬过冬天。;成鸟|每年养育雏鸟，安静地走完了一生。",
+  en:"Egg|You hatched.|A crow raided the nest.;Chick|You flew for the first time.|You fell from the nest.;First year|You survived your first winter.|You did not survive the winter.;Adult|You raised chicks every year and died quietly."}},
+ {id:"chb",v:1,pop:1.8e10,n:{ja:"ニワトリ（食肉用）",ko:"닭(육계)",zh:"肉鸡",en:"Broiler chicken"},st:[[21,.95],[42,0]],t:{
+  ja:"卵|卵からかえりました。|卵からかえりませんでした。;ひよこ|食肉用として、生後およそ6週で一生を終えました。",
+  ko:"알|알에서 깨어났습니다.|알에서 깨어나지 못했습니다.;병아리|육계로서 태어난 지 약 6주 만에 생을 마쳤습니다.",
+  zh:"卵|从蛋里孵化了。|没能从蛋里孵出来。;雏鸡|作为肉鸡，出生约6周后结束了一生。",
+  en:"Egg|You hatched.|You never hatched.;Chick|Raised for meat, your life ended at about six weeks old."}},
+ {id:"chl",v:1,pop:8e9,n:{ja:"ニワトリ（採卵用）",ko:"닭(산란계)",zh:"蛋鸡",en:"Laying hen"},st:[[21,.95],[140,.96],[400,0]],t:{
+  ja:"卵|卵からかえりました。|卵からかえりませんでした。;ひな|はじめて卵を産みました。|病気になりました。;採卵|卵を産みつづけ、およそ1年半で一生を終えました。",
+  ko:"알|알에서 깨어났습니다.|알에서 깨어나지 못했습니다.;병아리|처음으로 알을 낳았습니다.|병에 걸렸습니다.;산란|알을 계속 낳다 약 1년 반 만에 생을 마쳤습니다.",
+  zh:"卵|从蛋里孵化了。|没能从蛋里孵出来。;雏鸡|第一次下了蛋。|生病了。;产蛋|不停地下蛋，大约一年半后结束了一生。",
+  en:"Egg|You hatched.|You never hatched.;Pullet|You laid your first egg.|You fell ill.;Laying|You laid eggs until your life ended at about a year and a half."}},
+ {id:"hum",v:1,pop:8.2e9,n:{ja:"人間",ko:"사람",zh:"人类",en:"Human"},st:[],t:{ja:"",ko:"",zh:"",en:""}},
+ {id:"spa",v:1,pop:1.6e9,n:{ja:"スズメ",ko:"참새",zh:"麻雀",en:"Sparrow"},st:[[13,.6],[15,.6],[335,.4],[700,0]],t:{
+  ja:"卵|卵からかえりました。|ヘビに巣を襲われました。;ひな|軒下から飛び立ちました。|ネコにつかまりました。;1年目|群れで冬を越えました。|寒さで冬を越せませんでした。;成鳥|町の片すみで一生を終えました。",
+  ko:"알|알에서 깨어났습니다.|뱀이 둥지를 덮쳤습니다.;새끼|처마 밑에서 날아올랐습니다.|고양이에게 잡혔습니다.;첫해|무리와 함께 겨울을 넘겼습니다.|추위로 겨울을 넘기지 못했습니다.;어른 새|동네 한구석에서 생을 마쳤습니다.",
+  zh:"卵|从卵中孵化了。|蛇袭击了鸟巢。;雏鸟|从屋檐下飞了出去。|被猫抓住了。;第一年|和鸟群一起熬过了冬天。|没能熬过寒冬。;成鸟|在街角走完了一生。",
+  en:"Egg|You hatched.|A snake raided the nest.;Chick|You flew out from under the eaves.|A cat caught you.;First year|You got through winter with the flock.|The cold of winter was too much.;Adult|You lived out your life in a corner of town."}},
+ {id:"cow",v:1,pop:1.5e9,n:{ja:"ウシ",ko:"소",zh:"牛",en:"Cow"},st:[[180,.95],[540,0]],t:{
+  ja:"子牛|母牛のそばで育ちました。|生まれてまもなく病気で亡くなりました。;若い牛|牧場で育ち、およそ2年で一生を終えました。",
+  ko:"송아지|어미 소 곁에서 자랐습니다.|태어난 지 얼마 안 되어 병으로 죽었습니다.;어린 소|목장에서 자라 약 2년 만에 생을 마쳤습니다.",
+  zh:"小牛|在母牛身边长大。|出生不久就病死了。;青年牛|在牧场长大，大约两年后结束了一生。",
+  en:"Calf|You grew up beside your mother.|You died of illness soon after birth.;Young|You grew up on a farm and your life ended at about two."}},
+ {id:"shp",v:1,pop:1.3e9,n:{ja:"ヒツジ",ko:"양",zh:"羊",en:"Sheep"},st:[[60,.88],[240,.45],[2200,0]],t:{
+  ja:"子ヒツジ|草原を駆けまわりました。|寒い夜を越せませんでした。;若い|群れと一緒に移動しました。|食肉用として一生を終えました。;大人|毎年毛を刈られ、年老いて一生を終えました。",
+  ko:"새끼 양|초원을 뛰어다녔습니다.|추운 밤을 넘기지 못했습니다.;어린 시기|무리와 함께 이동했습니다.|식용으로 생을 마쳤습니다.;어른|해마다 털을 깎이며 늙어서 생을 마쳤습니다.",
+  zh:"小羊|在草原上奔跑。|没能熬过寒冷的夜晚。;少年|跟着羊群一起迁移。|作为肉羊结束了一生。;成年|每年被剪羊毛，年老后走完了一生。",
+  en:"Lamb|You ran across the pasture.|You did not survive a cold night.;Young|You moved with the flock.|Your life ended as meat.;Adult|You were sheared every year and died of old age."}},
+ {id:"pig",v:1,pop:9.8e8,n:{ja:"ブタ",ko:"돼지",zh:"猪",en:"Pig"},st:[[25,.85],[155,0]],t:{
+  ja:"子ブタ|きょうだいと乳を飲んで育ちました。|生まれてすぐに亡くなりました。;育ちざかり|生後およそ6か月で一生を終えました。",
+  ko:"새끼 돼지|형제들과 젖을 먹으며 자랐습니다.|태어나자마자 죽었습니다.;성장기|태어난 지 약 6개월 만에 생을 마쳤습니다.",
+  zh:"小猪|和兄弟姐妹一起吃奶长大。|出生后很快就死了。;生长期|出生约6个月后结束了一生。",
+  en:"Piglet|You nursed alongside your siblings.|You died soon after birth.;Growing|Your life ended at about six months old."}},
+ {id:"dog",v:1,pop:9e8,n:{ja:"イヌ",ko:"개",zh:"狗",en:"Dog"},st:[[120,.55],[600,.8],[3000,0]],t:{
+  ja:"子犬|町を歩きまわるようになりました。|病気で亡くなりました。;若い|いつも同じ場所でごはんをもらいました。|車にひかれました。;大人|人のそばで、年老いて一生を終えました。",
+  ko:"강아지|동네를 돌아다니게 되었습니다.|병으로 죽었습니다.;어린 시기|늘 같은 곳에서 밥을 얻어먹었습니다.|차에 치였습니다.;어른|사람 곁에서 늙어서 생을 마쳤습니다.",
+  zh:"小狗|开始在街上四处走动。|病死了。;少年|总在同一个地方得到食物。|被车撞了。;成年|在人的身边，年老后走完了一生。",
+  en:"Puppy|You started roaming the streets.|You died of illness.;Young|Someone fed you in the same spot every day.|You were hit by a car.;Adult|You grew old near people and died."}},
+ {id:"cat",v:1,pop:6e8,n:{ja:"ネコ",ko:"고양이",zh:"猫",en:"Cat"},st:[[90,.6],[640,.8],[3300,0]],t:{
+  ja:"子ネコ|はじめてネズミをつかまえました。|カラスに襲われました。;若い|日だまりの場所を見つけました。|車にひかれました。;大人|日だまりで、年老いて一生を終えました。",
+  ko:"새끼 고양이|처음으로 쥐를 잡았습니다.|까마귀에게 습격당했습니다.;어린 시기|양지바른 자리를 찾았습니다.|차에 치였습니다.;어른|양지바른 곳에서 늙어서 생을 마쳤습니다.",
+  zh:"小猫|第一次抓到了老鼠。|被乌鸦袭击了。;少年|找到了晒太阳的好地方。|被车撞了。;成年|在阳光下，年老后走完了一生。",
+  en:"Kitten|You caught your first mouse.|A crow attacked you.;Young|You found a sunny spot of your own.|You were hit by a car.;Adult|You grew old in the sun and died."}}
+ ,{id:"nems",v:0,pop:1e21,n:{ja:"海の線虫",ko:"바다 선충",zh:"海洋线虫",en:"Marine nematode"},st:[[3,.6],[10,.4],[20,0]],tp:"nems"}
+ ,{id:"cop",v:0,pop:1e18,n:{ja:"カイアシ類",ko:"요각류",zh:"桡足类",en:"Copepod"},st:[[10,.1],[15,.4],[30,0]],tp:"plk"}
+ ,{id:"mite",v:0,pop:6e18,n:{ja:"ダニ",ko:"응애",zh:"螨虫",en:"Soil mite"},st:[[5,.5],[20,.4],[60,0]],tp:"mite"}
+ ,{id:"spr",v:0,pop:3e18,n:{ja:"トビムシ",ko:"톡토기",zh:"跳虫",en:"Springtail"},st:[[7,.5],[30,.4],[150,0]],tp:"spr"}
+ ,{id:"bat",v:1,pop:8.7e10,n:{ja:"コウモリ",ko:"박쥐",zh:"蝙蝠",en:"Bat"},st:[[40,.6],[300,.6],[2500,0]],tp:"bat"}
+ ,{id:"sta",v:1,pop:1.3e9,n:{ja:"ホシムクドリ",ko:"흰점찌르레기",zh:"紫翅椋鸟",en:"European starling"},st:[[12,.6],[21,.6],[335,.4],[1000,0]],tp:"spa"}
+ ,{id:"swa",v:1,pop:1.2e9,n:{ja:"ツバメ",ko:"제비",zh:"家燕",en:"Barn swallow"},st:[[14,.6],[20,.6],[335,.35],[1100,0]],tp:"spa"}
+ ,{id:"ele",v:1,pop:4.15e5,n:{ja:"アフリカゾウ",ko:"아프리카코끼리",zh:"非洲象",en:"African elephant"},st:[[1000,.8],[4000,.9],[18000,0]],tp:"bigm"}
+ ,{id:"blw",v:1,sea:1,pop:1.5e4,n:{ja:"シロナガスクジラ",ko:"흰긴수염고래",zh:"蓝鲸",en:"Blue whale"},st:[[365,.7],[3000,.9],[25000,0]],tp:"whale"}
+ ,{id:"lion",v:1,pop:2.3e4,n:{ja:"ライオン",ko:"사자",zh:"狮子",en:"Lion"},st:[[700,.4],[1100,.7],[2500,0]],tp:"bigm"}
+ ,{id:"tig",v:1,pop:5.6e3,n:{ja:"トラ",ko:"호랑이",zh:"老虎",en:"Tiger"},st:[[700,.5],[1100,.8],[3000,0]],tp:"bigm"}
+ ,{id:"pan",v:1,pop:1.9e3,n:{ja:"ジャイアントパンダ",ko:"자이언트판다",zh:"大熊猫",en:"Giant panda"},st:[[500,.7],[1500,.9],[5000,0]],tp:"bigm"}
+ ,{id:"bri",v:1,sea:1,pop:1e15,n:{ja:"ヨコエソの仲間",ko:"앨퉁이류",zh:"钻光鱼",en:"Bristlemouth"},st:[[3,.05],[60,.05],[500,0]],tp:"deep"}
+ ,{id:"lan",v:1,sea:1,pop:1e15,n:{ja:"ハダカイワシの仲間",ko:"샛비늘치류",zh:"灯笼鱼",en:"Lanternfish"},st:[[3,.05],[60,.05],[600,0]],tp:"deep"}
+];
+const TPL={
+ deep:{ja:"卵|暗い海の中層で卵からかえりました。|卵のうちにクラゲに食べられました。;稚魚|夜になると海面近くまで上がりました。|ほかの魚に食べられました。;成魚|光る体で深い海を泳ぎ、一生を終えました。",
+  ko:"알|어두운 바다 중층에서 알에서 깨어났습니다.|알일 때 해파리에게 먹혔습니다.;치어|밤이 되면 수면 가까이 올라갔습니다.|다른 물고기에게 먹혔습니다.;다 자란 물고기|빛나는 몸으로 깊은 바다를 헤엄치다 생을 마쳤습니다.",
+  zh:"卵|在幽暗的中层海水里孵化了。|还是卵的时候被水母吃掉了。;鱼苗|到了夜晚就游到海面附近。|被别的鱼吃掉了。;成鱼|带着会发光的身体在深海里游动，走完了一生。",
+  en:"Egg|You hatched in the dark middle depths.|A jellyfish ate you as an egg.;Fry|At night you rose toward the surface.|Another fish ate you.;Adult|You swam the deep with your glowing body until the end."},
+ nems:{ja:"卵|海底の泥の中で卵からかえりました。|卵のまま流されました。;幼虫|海底の泥を泳ぎまわりました。|ほかの小さな生き物に食べられました。;成虫|海底で卵を産み、寿命を迎えました。",
+  ko:"알|해저 진흙 속에서 알에서 깨어났습니다.|알인 채로 떠내려갔습니다.;유충|해저 진흙을 헤엄쳐 다녔습니다.|다른 작은 생물에게 먹혔습니다.;성충|해저에서 알을 낳고 수명을 다했습니다.",
+  zh:"卵|在海底的淤泥中孵化了。|还是卵的时候就被冲走了。;幼虫|在海底淤泥里四处游动。|被别的小生物吃掉了。;成虫|在海底产下卵，走完了一生。",
+  en:"Egg|You hatched in seafloor mud.|You were swept away as an egg.;Larva|You swam through the seafloor mud.|Another tiny creature ate you.;Adult|You laid eggs on the seafloor and lived out your life."},
+ plk:{ja:"幼生|海を漂いながら脱皮をくり返しました。|小魚に食べられました。;若い|海の中を上下に旅しました。|クラゲにつかまりました。;成体|卵を残し、海で一生を終えました。",
+  ko:"유생|바다를 떠다니며 허물을 벗었습니다.|작은 물고기에게 먹혔습니다.;어린 시기|바닷속을 오르내리며 여행했습니다.|해파리에게 잡혔습니다.;성체|알을 남기고 바다에서 생을 마쳤습니다.",
+  zh:"幼体|在海里漂流，一次次蜕皮。|被小鱼吃掉了。;少年|在海水中上下迁移。|被水母抓住了。;成体|留下了卵，在海里走完了一生。",
+  en:"Larva|You drifted and molted again and again.|A small fish ate you.;Juvenile|You traveled up and down the water column.|A jellyfish caught you.;Adult|You left eggs behind and ended your life at sea."},
+ mite:{ja:"卵|落ち葉の下で卵からかえりました。|卵のまま干からびました。;若虫|落ち葉を少しずつ分解しました。|ほかのダニに食べられました。;成虫|土を豊かにして一生を終えました。",
+  ko:"알|낙엽 밑에서 알에서 깨어났습니다.|알인 채로 말라 버렸습니다.;약충|낙엽을 조금씩 분해했습니다.|다른 응애에게 먹혔습니다.;성충|흙을 기름지게 하고 생을 마쳤습니다.",
+  zh:"卵|在落叶下孵化了。|还是卵的时候就干死了。;若虫|一点点分解落叶。|被别的螨虫吃掉了。;成虫|让土壤变得肥沃，走完了一生。",
+  en:"Egg|You hatched under fallen leaves.|You dried out as an egg.;Nymph|You slowly broke down fallen leaves.|Another mite ate you.;Adult|You enriched the soil and ended your life."},
+ spr:{ja:"卵|湿った土の中で卵からかえりました。|卵のまま干からびました。;幼体|ばねで跳ねて天敵から逃げました。|クモに食べられました。;成体|何度も脱皮して、土の中で一生を終えました。",
+  ko:"알|축축한 흙 속에서 알에서 깨어났습니다.|알인 채로 말라 버렸습니다.;어린 시기|용수철처럼 튀어 천적에게서 도망쳤습니다.|거미에게 먹혔습니다.;성체|여러 번 허물을 벗고 흙 속에서 생을 마쳤습니다.",
+  zh:"卵|在潮湿的泥土里孵化了。|还是卵的时候就干死了。;幼体|靠弹跳逃过了天敌。|被蜘蛛吃掉了。;成体|蜕了很多次皮，在泥土里走完了一生。",
+  en:"Egg|You hatched in damp soil.|You dried out as an egg.;Juvenile|You sprang away from predators.|A spider ate you.;Adult|You molted many times and ended your life in the soil."},
+ bat:{ja:"赤ちゃん|母親にしがみついて飛びました。|洞くつの床に落ちてしまいました。;若い|夜の空で虫をつかまえられるようになりました。|フクロウにつかまりました。;大人|毎晩虫を食べ、洞くつで年老いて一生を終えました。",
+  ko:"아기|어미에게 매달려 날았습니다.|동굴 바닥에 떨어지고 말았습니다.;어린 시기|밤하늘에서 벌레를 잡을 수 있게 되었습니다.|올빼미에게 잡혔습니다.;어른|매일 밤 벌레를 먹으며 동굴에서 늙어 생을 마쳤습니다.",
+  zh:"幼崽|紧紧抱着妈妈一起飞行。|掉到了洞穴的地上。;少年|学会了在夜空中捕捉昆虫。|被猫头鹰抓走了。;成年|每晚吃虫子，在洞穴里年老后走完了一生。",
+  en:"Pup|You flew clinging to your mother.|You fell to the cave floor.;Young|You learned to catch insects in the night sky.|An owl caught you.;Adult|You hunted insects every night and grew old in the cave."},
+ bigm:{ja:"子ども|母親のそばで育ちました。|天敵に襲われました。;若い|自分のなわばりを見つけました。|密猟者のわなにかかりました。;大人|子を残し、年老いて一生を終えました。",
+  ko:"새끼|어미 곁에서 자랐습니다.|천적에게 습격당했습니다.;어린 시기|자기 영역을 찾았습니다.|밀렵꾼의 덫에 걸렸습니다.;어른|새끼를 남기고 늙어서 생을 마쳤습니다.",
+  zh:"幼崽|在妈妈身边长大。|被天敌袭击了。;少年|找到了自己的领地。|落入了偷猎者的陷阱。;成年|留下了后代，年老后走完了一生。",
+  en:"Young|You grew up beside your mother.|A predator attacked you.;Juvenile|You found a territory of your own.|You were caught in a poacher's snare.;Adult|You left offspring and died of old age."},
+ whale:{ja:"子ども|母親と大海原を旅しました。|シャチに襲われました。;若い|ひとりで海を渡れるようになりました。|船とぶつかりました。;大人|歌いながら海を渡り、年老いて一生を終えました。",
+  ko:"새끼|어미와 함께 넓은 바다를 여행했습니다.|범고래에게 습격당했습니다.;어린 시기|혼자서 바다를 건널 수 있게 되었습니다.|배와 부딪쳤습니다.;어른|노래하며 바다를 건너다 늙어서 생을 마쳤습니다.",
+  zh:"幼崽|和妈妈一起在大海中旅行。|被虎鲸袭击了。;少年|学会了独自横渡大洋。|和船相撞了。;成年|一边歌唱一边远渡重洋，年老后走完了一生。",
+  en:"Calf|You traveled the open ocean with your mother.|Orcas attacked you.;Juvenile|You learned to cross oceans alone.|You collided with a ship.;Adult|You crossed oceans singing and died of old age."}};
+for(const s of S)if(!s.t)s.t=TPL[s.tp]||S.find(x=>x.id===s.tp).t;
+for(const s of S){s.tt={};for(const k in s.t)s.tt[k]=s.t[k]?s.t[k].split(";").map(x=>x.split("|")):[]}
+
+// country names (ja, ko, zh, en), share of births %, life expectancy, infant deaths per 1000
+const HC=[["インド","인도","印度","India",17.6,72,26],["中国","중국","中国","China",6.7,78,5],["ナイジェリア","나이지리아","尼日利亚","Nigeria",5.7,54.5,70],["パキスタン","파키스탄","巴基斯坦","Pakistan",5.2,67.6,52],["インドネシア","인도네시아","印度尼西亚","Indonesia",3.4,71,18],["コンゴ民主共和国","콩고민주공화국","刚果（金）","DR Congo",3.3,62,60],["エチオピア","에티오피아","埃塞俄比亚","Ethiopia",3.1,66,35],["アメリカ","미국","美国","the United States",2.8,78,5.4],["バングラデシュ","방글라데시","孟加拉国","Bangladesh",2.6,73,23],["ブラジル","브라질","巴西","Brazil",1.9,76,13],["エジプト","이집트","埃及","Egypt",1.6,71,16],["フィリピン","필리핀","菲律宾","the Philippines",1.4,72,21],["メキシコ","멕시코","墨西哥","Mexico",1.4,75,11],["日本","일본","日本","Japan",.55,84.5,1.7],["韓国","한국","韩国","South Korea",.18,83.5,2.5]];
+const LI={ja:0,ko:1,zh:2,en:3};
+const T={
+ ja:{t1:"人間になるまで",t2:"地球にいる動物の数の割合でくじを引き、生まれた生き物の一生を生きます。死ぬとまた次の生へ。人間に生まれるまで、それを続けます。",
+  m0:"すべての動物（線虫も虫も）",m1:"背骨のある動物（海の魚も）",m2:"陸の背骨のある動物だけ",lifeN:n=>`<b>${n}</b>回目の生`,next:"次の生へ",start:"生まれる",auto:"自動で続ける",stop:"止める",skip:"人間になるまで一気に",
+  odds:"この生き物に生まれる確率 約",lived:"生きた時間",total:"これまでの合計",lt:"いま地球にいる数",ln:"横棒は桁で並べたもの（1目盛＝10倍）。金色の数字は、あなたがその生き物に生まれた回数。",
+  rt:"これまでの生",rn:"最新の300回。赤は人間。",eh:"ついに人間に生まれました",ep:(first,top,tt)=>`最初の生は${first}。いちばん多く生まれたのは${top}でした。人間になるまでに生きた時間は、合わせて${tt}です。`,
+  hum:(c,a)=>a===0?`${c}で人間として生まれ、生まれてまもなく亡くなりました。`:`${c}で人間として生まれ、${a}歳まで生きました。`,
+  hum2:"人間に生まれる確率は、この設定でおよそ",again:"もう一度はじめから",copy:"結果をコピー",copied:"コピーしました",bigN:n=>n+"回",tim:n=>n+"回",
+  share:(n,f,tt)=>`人間になるまで ${n}回 生まれ変わった。最初は${f}。合わせて${tt}生きた。 #人間になるまで`,
+  fast:n=>`${n}回分の生をまとめて生きました。`,d:n=>n+"日",y:n=>n+"年",ready:"ボタンを押すと、最初の生が始まります。",sh:"結果を共有",hint:"画像は長押し（パソコンは右クリック）で保存できます。インスタやストーリーにもどうぞ。",card:(f,tt)=>`最初は${f}・合わせて${tt}生きた`,
+  foot:"数はすべておおよその推定値です。線虫（土 約4.4垓：2019年 Nature、海 約10²¹：2018年 PNAS）、アリ（約2京：2022年 PNAS）、野鳥（約500億、スズメ・ホシムクドリ・ツバメの数：2021年 PNAS）、家畜（FAO）、人間（国連）は研究にもとづく値です。ダニ・トビムシ・カイアシ類・魚は桁の目安で、魚は研究により10¹²〜10¹⁵と幅があります。コウモリとネズミは「野生の哺乳類の頭数の約3分の2がコウモリ」という2023年の研究の比率から分けた粗い値です。ダイオウグソクムシのように世界の個体数の推定がない生き物は入れていません。一生の流れは代表的な生存率をもとにした単純化です。",
+  U:[[1e20,"垓"],[1e16,"京"],[1e12,"兆"],[1e8,"億"],[1e4,"万"]]},
+ ko:{t1:"사람이 될 때까지",t2:"지구에 사는 동물 수의 비율로 뽑기를 해서, 태어난 생물의 일생을 살아요. 죽으면 다음 생으로. 사람으로 태어날 때까지 계속됩니다.",
+  m0:"모든 동물 (선충·곤충 포함)",m1:"척추동물 (바닷물고기 포함)",m2:"육지 척추동물만",lifeN:n=>`<b>${n}</b>번째 생`,next:"다음 생으로",start:"태어나기",auto:"자동으로 계속",stop:"멈추기",skip:"사람이 될 때까지 한 번에",
+  odds:"이 생물로 태어날 확률 약 ",lived:"살았던 시간",total:"지금까지 합계",lt:"지금 지구에 사는 수",ln:"막대는 자릿수로 그렸어요 (한 칸 = 10배). 금색 숫자는 그 생물로 태어난 횟수.",
+  rt:"지금까지의 생",rn:"최근 300번. 빨간색은 사람.",eh:"드디어 사람으로 태어났어요",ep:(first,top,tt)=>`첫 생은 ${first}. 가장 많이 태어난 건 ${top}${bat(top)?"이었어요":"였어요"}. 사람이 되기까지 살았던 시간은 모두 ${tt}입니다.`,
+  hum:(c,a)=>a===0?`${c}에서 사람으로 태어나, 태어나자마자 세상을 떠났습니다.`:`${c}에서 사람으로 태어나 ${a}살까지 살았습니다.`,
+  hum2:"이 설정에서 사람으로 태어날 확률은 약 ",again:"처음부터 다시",copy:"결과 복사",copied:"복사했어요",bigN:n=>n+"번",tim:n=>n+"번",
+  share:(n,f,tt)=>`사람이 될 때까지 ${n}번 환생했다. 처음은 ${f}. 모두 ${tt} 살았다. #사람이될때까지`,
+  fast:n=>`${n}번의 생을 한꺼번에 살았습니다.`,d:n=>n+"일",y:n=>n+"년",ready:"버튼을 누르면 첫 번째 생이 시작돼요.",sh:"결과 공유",hint:"이미지를 길게 눌러(PC는 우클릭) 저장할 수 있어요. 카카오톡이나 인스타 스토리에 보내 보세요.",card:(f,tt)=>`처음은 ${f} · 모두 ${tt} 살았다`,
+  foot:"모든 수는 대략적인 추정치입니다. 선충(흙 약 4.4해: 2019년 Nature, 바다 약 10²¹: 2018년 PNAS), 개미(약 2경: 2022년 PNAS), 들새(약 500억, 참새·흰점찌르레기·제비의 수: 2021년 PNAS), 가축(FAO), 사람(유엔)은 연구에 근거한 값입니다. 응애·톡토기·요각류·물고기는 자릿수 정도의 기준이며, 물고기는 연구에 따라 10¹²~10¹⁵로 차이가 큽니다. 박쥐와 들쥐는 '야생 포유류 개체 수의 약 3분의 2가 박쥐'라는 2023년 연구의 비율로 나눈 대략적인 값입니다. 대왕구족충처럼 전 세계 개체 수 추정이 없는 생물은 넣지 않았습니다. 일생의 흐름은 대표적인 생존율을 바탕으로 단순화했습니다.",
+  U:[[1e20,"해"],[1e16,"경"],[1e12,"조"],[1e8,"억"],[1e4,"만"]]},
+ zh:{t1:"直到投胎成人",t2:"按照地球上各种动物数量的比例抽签，过完你投胎成的那种生物的一生。死后进入下一世，一直到投胎成人为止。",
+  m0:"所有动物（含线虫和昆虫）",m1:"脊椎动物（含海鱼）",m2:"只限陆地脊椎动物",lifeN:n=>`第<b>${n}</b>世`,next:"下一世",start:"出生",auto:"自动继续",stop:"停止",skip:"一口气投胎到人类",
+  odds:"投胎成这种生物的概率 约",lived:"这一世活了",total:"累计",lt:"现在地球上的数量",ln:"横条按数量级绘制（一格=10倍）。金色数字是你投胎成该生物的次数。",
+  rt:"之前的每一世",rn:"最近300次。红色是人类。",eh:"终于投胎成人了",ep:(first,top,tt)=>`第一世是${first}。投胎次数最多的是${top}。成为人类之前，累计活了${tt}。`,
+  hum:(c,a)=>a===0?`在${c}投胎成人，出生不久就去世了。`:`在${c}投胎成人，活到了${a}岁。`,
+  hum2:"在这个设置下，投胎成人的概率约为",again:"从头再来",copy:"复制结果",copied:"已复制",bigN:n=>n+"次",tim:n=>n+"次",
+  share:(n,f,tt)=>`投胎成人之前，我转世了${n}次。第一世是${f}，累计活了${tt}。 #直到投胎成人`,
+  fast:n=>`一口气过完了${n}世。`,d:n=>n+"天",y:n=>n+"年",ready:"按下按钮，开始第一世。",sh:"分享结果",hint:"长按图片（电脑上右键）即可保存，可以发到微信或朋友圈。",card:(f,tt)=>`第一世是${f} · 累计活了${tt}`,
+  foot:"所有数量均为粗略估计。线虫（土壤约4.4×10²⁰：2019年《自然》；海洋约10²¹：2018年PNAS）、蚂蚁（约2×10¹⁶：2022年PNAS）、野鸟（约500亿，麻雀、紫翅椋鸟、家燕的数量：2021年PNAS）、家畜（联合国粮农组织）、人类（联合国）基于研究数据。螨虫、跳虫、桡足类和鱼只是数量级的参考，鱼的估计在10¹²到10¹⁵之间差异很大。蝙蝠和田鼠按照2023年一项研究中“野生哺乳动物个体约三分之二是蝙蝠”的比例粗略划分。像大王具足虫这样没有全球数量估计的生物没有收录。每一生的流程是根据典型存活率简化而来。",
+  U:[[1e16,"e"],[1e12,"万亿"],[1e8,"亿"],[1e4,"万"]]},
+ en:{t1:"Until You're Human",t2:"Draw a life weighted by how many of each animal are alive on Earth, then live it out. When you die, you're reborn. Keep going until you're born human.",
+  m0:"All animals (worms and insects too)",m1:"Vertebrates (incl. sea fish)",m2:"Land vertebrates only",lifeN:n=>`Life <b>#${n}</b>`,next:"Next life",start:"Be born",auto:"Auto-play",stop:"Stop",skip:"Skip to human",
+  odds:"Chance of being born as this: about ",lived:"Lived",total:"Total so far",lt:"How many are alive now",ln:"Bars are on a log scale (each step = 10×). Gold numbers count how many times you were born as each.",
+  rt:"Your lives so far",rn:"The latest 300. Red is human.",eh:"You were finally born human",ep:(first,top,tt)=>`First life: ${first}. Most frequent: ${top}. Time lived before becoming human: ${tt}.`,
+  hum:(c,a)=>a===0?`You were born human in ${c} and died shortly after birth.`:`You were born human in ${c} and lived to ${a}.`,
+  hum2:"Chance of being born human with this setting: about ",again:"Start over",copy:"Copy result",copied:"Copied",bigN:n=>n+(n==="1"?" life":" lives"),tim:n=>n+"×",
+  share:(n,f,tt)=>`It took me ${n} rebirths to become human. First life: ${f}. Total time lived: ${tt}. #UntilYoureHuman`,
+  fast:n=>`You lived ${n} lives in one go.`,d:n=>n+(n==="1"?" day":" days"),y:n=>n+(n==="1"?" year":" years"),ready:"Press the button to begin your first life.",sh:"Share your result",hint:"Long-press the image (right-click on a computer) to save it for Instagram or stories.",card:(f,tt)=>`First life: ${f} · Lived ${tt} in total`,
+  foot:"All counts are rough estimates. Nematodes (soil ~4.4×10²⁰: Nature 2019; marine ~10²¹: PNAS 2018), ants (~2×10¹⁶: PNAS 2022), wild birds (~50 billion, with sparrow, starling and swallow counts: PNAS 2021), livestock (FAO) and humans (UN) come from studies. Mites, springtails, copepods and fish are order-of-magnitude guides; fish estimates range from 10¹² to 10¹⁵. Bats and mice are split using a 2023 study finding that about two-thirds of wild mammals by head count are bats. Animals with no global population estimate, such as the giant isopod, are left out. Each life is a simplification based on typical survival rates.",
+  U:[[1e18," quintillion"],[1e15," quadrillion"],[1e12," trillion"],[1e9," billion"],[1e6," million"]]}};
+const $=id=>document.getElementById(id),R=Math.random;
+const bat=w=>{const c=w.replace(/[)\s]+$/,"").slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28>0:false};
+let L="ja";{let p="";try{p=localStorage.getItem("nnm-lang")||""}catch(e){}if(!T[p]){const n=(navigator.language||"").toLowerCase();p=n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":n.startsWith("zh")?"zh":"en"}L=p}
+const tx=()=>T[L],nm=s=>s.n[L],SUP="⁰¹²³⁴⁵⁶⁷⁸⁹";
+function big(n){for(const[v,k]of tx().U)if(n>=v){if(k==="e"){const e=Math.floor(Math.log10(n)),m=n/10**e;return`${m.toFixed(1).replace(/\.0$/,"")}×10${String(e).split("").map(d=>SUP[d]).join("")}`}const x=n/v;return(x>=100?Math.round(x).toLocaleString("en"):x>=10?x.toFixed(0):x.toFixed(1).replace(/\.0$/,""))+k}return Math.round(n).toLocaleString("en")}
+function pr(p){return p>=.01?(p*100).toFixed(p>=.1?0:1)+"%":"1/"+big(1/p)}
+function dur(d){const t=tx();return d<730?t.d(String(Math.max(1,Math.round(d)))):t.y(big(d/365))}
+const gauss=()=>Math.sqrt(-2*Math.log(R()||1e-12))*Math.cos(2*Math.PI*R());
+const pois=l=>{if(l>40)return Math.max(0,Math.round(l+Math.sqrt(l)*gauss()));let k=0,p=1,e=Math.exp(-l);do{k++;p*=R()}while(p>e);return k-1};
+// expected days lived per species, used when skipping
+for(const s of S){let reach=1,e=0;s.st.forEach((g,i)=>{if(i===s.st.length-1)e+=reach*g[0];else{e+=reach*g[0]*(g[1]+(1-g[1])*.5);reach*=g[1]}});s.E=e}
+const HUM=S.find(s=>s.id==="hum");
+let mode=2,pool=[],W=0,G=null,timer=null,autoOn=false,busy=false;
+function setPool(){pool=S.filter(s=>mode===0||(mode===1&&s.v)||(mode===2&&s.v&&!s.sea));W=pool.reduce((a,s)=>a+s.pop,0)}
+function fresh(){G={n:0,tally:{},days:0,first:null,chips:[],done:false,cur:null,story:"",lastLived:0}}
+function draw1(){let r=R()*W;for(const s of pool){r-=s.pop;if(r<0)return s}return pool[pool.length-1]}
+function rows(){const mx=Math.log10(Math.max(...pool.map(s=>s.pop))),mn=Math.log10(Math.min(...pool.map(s=>s.pop)))-.6;
+  $("rows").innerHTML=[...pool].sort((a,b)=>b.pop-a.pop).map(s=>`<div class="row${s.id==="hum"?" h":""}${G.cur===s.id?" cur":""}"><span class="nm">${nm(s)}${G.tally[s.id]?`<span class="tally">${tx().tim(big(G.tally[s.id]))}</span>`:""}</span><span><span class="b" style="display:block;width:${((Math.log10(s.pop)-mn)/(mx-mn)*100).toFixed(1)}%"></span></span><span class="n">${big(s.pop)}</span></div>`).join("")}
+function chips(){$("chips").innerHTML=G.chips.slice(-300).map(h=>`<i${h?' class="h"':""}></i>`).join("")}
+function head(){const t=tx();$("count").innerHTML=G.n?t.lifeN(big(G.n)):"";$("lived").textContent=G.n?(G.lastLived?`${t.lived} ${dur(G.lastLived)} ・ `:"")+`${t.total} ${dur(G.days)}`:""}
+const cname=c=>c[LI[L]];
+// story is kept as a key so a language switch can redraw it
+function storyText(){const t=tx(),k=G.story;if(!k)return G.n?"":t.ready;if(k[0]==="st"){const s=S.find(x=>x.id===k[1]);return s.tt[L][k[2]][k[3]]}if(k[0]==="hum")return t.hum(cname(G.human.c),G.human.age);if(k[0]==="fast")return t.fast(big(k[1]));return""}
+function texts(){const t=tx();document.documentElement.lang=L==="zh"?"zh-CN":L;document.title=t.t1;
+  for(const k of["t1","t2","lt","ln","rt","rn","foot"])$(k).textContent=t[k];
+  $("mode").innerHTML=`<option value="2">${t.m2}</option><option value="1">${t.m1}</option><option value="0">${t.m0}</option>`;$("mode").value=String(mode);
+  $("next").textContent=G.n?t.next:t.start;$("auto").textContent=autoOn?t.stop:t.auto;$("skip").textContent=t.skip;$("again").textContent=t.again;$("copy").textContent=t.copy;
+  for(const b of document.querySelectorAll(".langs button"))b.classList.toggle("on",b.dataset.l===L);
+  const cur=G.cur&&S.find(s=>s.id===G.cur);
+  if(cur){$("sp").textContent=nm(cur);$("odds").textContent=`${t.odds}${pr(cur.pop/W)}`;
+    const labs=$("stages").querySelectorAll(".st>span:first-child");labs.forEach((el,i)=>{if(cur.tt[L][i])el.textContent=cur.tt[L][i][0]})}
+  else{$("sp").textContent="?";$("odds").textContent=`${t.hum2}${pr(HUM.pop/W)}`;$("stages").innerHTML=""}
+  $("story").textContent=storyText();head();rows();chips();if(G.done)ending()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function live(){
+  if(busy||G.done)return;busy=true;$("next").disabled=$("skip").disabled=true;
+  const s=draw1(),fast=autoOn;G.n++;G.cur=s.id;G.tally[s.id]=(G.tally[s.id]||0)+1;if(!G.first)G.first=s;G.lastLived=0;G.story="";
+  $("sp").className="sp"+(s.id==="hum"?" human":"");void $("sp").offsetWidth;
+  if(s.id==="hum"){G.chips.push(1);texts();return human()}
+  $("stages").innerHTML=s.st.map((g,i)=>`<div class="st"><span>${s.tt[L][i][0]}</span><span class="tr"><i></i></span></div>`).join("");
+  texts();let lived=0;const els=$("stages").querySelectorAll(".st"),step=fast?120:520;
+  for(let i=0;i<s.st.length;i++){const g=s.st[i],last=i===s.st.length-1,die=!last&&R()>g[1],f=die?.15+R()*.75:1;
+    els[i].style.setProperty("--dur",step/1000+"s");await wait(20);els[i].querySelector("i").style.width=(f*100)+"%";await wait(step);
+    lived+=g[0]*f;
+    if(die){els[i].classList.add("dead");G.story=["st",s.id,i,2];$("story").textContent=storyText();break}
+    G.story=["st",s.id,i,1];$("story").textContent=storyText();
+    if(!last)await wait(fast?60:260)}
+  G.days+=lived;G.lastLived=lived;G.chips.push(0);head();chips();
+  busy=false;$("next").disabled=$("skip").disabled=false;$("next").textContent=tx().next;
+  if(autoOn)timer=setTimeout(live,fast?250:900);
+}
+function human(){
+  let r=R()*HC.reduce((a,c)=>a+c[4],0),c=HC[0];for(const x of HC){r-=x[4];if(r<0){c=x;break}}
+  const age=R()<c[6]/1000?0:Math.max(1,Math.min(105,Math.round(c[5]+4+gauss()*13)));
+  G.human={c,age};G.done=true;G.story=["hum"];autoOn=false;clearTimeout(timer);busy=false;
+  $("stages").innerHTML="";$("next").disabled=$("skip").disabled=true;
+  try{const b=JSON.parse(localStorage.getItem("nnm-best")||"null");if(!b||G.n<b)localStorage.setItem("nnm-best",JSON.stringify(G.n))}catch(e){}
+  texts();$("end").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function topName(){let best=null;for(const s of S)if(s.id!=="hum"&&G.tally[s.id]&&(!best||G.tally[s.id]>G.tally[best.id]))best=s;return best?nm(best):"―"}
+// the link people open from a share; set it to the public address once the page is shared publicly
+const SHARE_URL="https://rishimot.github.io/ningen-ni-naru-made/";
+const SNS=[["line","LINE",(tx,u)=>`https://line.me/R/share?text=${encodeURIComponent(tx+"\n"+u)}`],["x","X",(tx,u)=>`https://x.com/intent/post?text=${encodeURIComponent(tx)}&url=${encodeURIComponent(u)}`],["threads","Threads",(tx,u)=>`https://www.threads.net/intent/post?text=${encodeURIComponent(tx+" "+u)}`],["fb","Facebook",(tx,u)=>`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`],["weibo","微博",(tx,u)=>`https://service.weibo.com/share/share.php?url=${encodeURIComponent(u)}&title=${encodeURIComponent(tx)}`]];
+const ORDER={ja:["line","x","threads","fb"],ko:["x","threads","fb","line"],zh:["weibo","x","fb"],en:["x","threads","fb","line"]};
+const shareText=()=>tx().share(big(G.n),nm(G.first||HUM),dur(G.days));
+function wrapLines(c,text,maxW){const out=[];let line="";const toks=L==="en"||L==="ko"?text.split(/(\s+)/):[...text];for(const tk of toks){const test=line+tk;if(c.measureText(test).width>maxW&&line.trim()){out.push(line.trim());line=tk.trimStart()}else line=test}if(line.trim())out.push(line.trim());return out}
+async function card(){const t=tx(),h=G.human,cv=document.createElement("canvas"),S2=1080;cv.width=cv.height=S2;const c=cv.getContext("2d");
+  try{await document.fonts.ready}catch(e){}
+  const ff=L==="ko"?'"Noto Sans KR",sans-serif':L==="zh"?'"Noto Sans SC",sans-serif':'"Zen Maru Gothic","Noto Sans KR",sans-serif';
+  c.fillStyle="#0f2a1f";c.fillRect(0,0,S2,S2);
+  // population dots: one row per decade of the ladder, drawn as a quiet backdrop
+  for(let i=0;i<pool.length;i++){const s=[...pool].sort((a,b)=>b.pop-a.pop)[i],lo=Math.log10(pool.reduce((m,x)=>Math.min(m,x.pop),Infinity))-.6,w=(Math.log10(s.pop)-lo)/(Math.log10(pool.reduce((m,x)=>Math.max(m,x.pop),0))-lo)*(S2-160);c.fillStyle=s.id==="hum"?"#ff6b4a":"rgba(95,191,127,.28)";c.beginPath();c.roundRect(80,560+i*(380/pool.length),Math.max(8,w),Math.max(6,380/pool.length-6),6);c.fill()}
+  c.fillStyle="#a9c4b2";c.font=`700 40px ${ff}`;c.fillText(t.t1,80,130);
+  c.fillStyle="#ff6b4a";let fs=150;c.font=`900 ${fs}px ${ff}`;const bn=t.bigN(big(G.n));while(c.measureText(bn).width>S2-160&&fs>60){fs-=6;c.font=`900 ${fs}px ${ff}`}c.fillText(bn,80,130+fs+20);
+  c.fillStyle="#eef6e8";c.font=`700 40px ${ff}`;let y=130+fs+90;
+  for(const ln of wrapLines(c,G.n>1?t.card(nm(G.first),dur(G.days)):t.hum(cname(h.c),h.age),S2-160).slice(0,2)){c.fillText(ln,80,y);y+=56}
+  if(G.n>1){c.fillStyle="#a9c4b2";c.font=`500 34px ${ff}`;for(const ln of wrapLines(c,t.hum(cname(h.c),h.age),S2-160).slice(0,2)){c.fillText(ln,80,y);y+=48}}
+  c.fillStyle="#ffd166";c.font=`700 36px ${ff}`;c.fillText(t.share("","","").match(/#\S+/)[0],80,S2-70);
+  $("cardimg").src=cv.toDataURL("image/png");$("cardimg").alt=shareText()}
+function ending(){const t=tx(),h=G.human;$("end").style.display="block";$("eh").textContent=t.eh;
+  $("ebig").textContent=t.bigN(big(G.n));
+  $("ep").textContent=(G.n===1?"":t.ep(nm(G.first),topName(),dur(G.days))+" ")+t.hum(cname(h.c),h.age);
+  $("eh2").textContent=`${t.hum2}${pr(HUM.pop/W)}`;
+  $("sh").textContent=t.sh;$("hint").textContent=t.hint;const txt=shareText();
+  $("sns").innerHTML=ORDER[L].map(k=>{const s=SNS.find(x=>x[0]===k);return`<a data-s="${k}" target="_blank" rel="noopener" href="${s[2](txt,SHARE_URL).replace(/"/g,"&quot;")}">${s[1]}</a>`}).join("");
+  card()}
+function skip(){
+  if(busy||G.done)return;const hp=HUM.pop/W;
+  const n=Math.max(1,Math.ceil(Math.log(1-R())/Math.log(1-hp)))-1;
+  if(n>0){const others=pool.filter(s=>s.id!=="hum"),Wo=W-HUM.pop;let bigS=others[0];
+    const add=others.map(s=>{if(s.pop>bigS.pop)bigS=s;return[s,pois(n*s.pop/Wo)]});
+    const used=add.reduce((a,x)=>a+x[1],0);add.find(x=>x[0]===bigS)[1]+=n-used;
+    for(const[s,k]of add){if(k<=0)continue;G.tally[s.id]=(G.tally[s.id]||0)+k;G.days+=k*s.E}
+    if(!G.first){let r=R()*Wo;for(const s of others){r-=s.pop;if(r<0){G.first=s;break}}}
+    for(let i=0;i<Math.min(n,300);i++)G.chips.push(0);G.n+=n}
+  G.n++;G.cur="hum";G.tally.hum=(G.tally.hum||0)+1;G.chips.push(1);G.lastLived=0;if(!G.first)G.first=HUM;
+  $("sp").className="sp human";human()}
+function reset(){clearTimeout(timer);autoOn=false;busy=false;setPool();fresh();$("end").style.display="none";$("next").disabled=$("skip").disabled=false;$("sp").className="sp";texts()}
+$("next").onclick=live;$("skip").onclick=skip;
+$("auto").onclick=()=>{if(G.done)return;autoOn=!autoOn;$("auto").textContent=autoOn?tx().stop:tx().auto;if(autoOn&&!busy)live();if(!autoOn)clearTimeout(timer)};
+$("again").onclick=()=>{reset();scrollTo({top:0})};
+$("mode").onchange=e=>{mode=+e.target.value;reset()};
+for(const b of document.querySelectorAll(".langs button"))b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("nnm-lang",L)}catch(e){}texts()};
+$("copy").onclick=async()=>{const t=tx();try{await navigator.clipboard.writeText(shareText()+"\n"+SHARE_URL);$("copy").textContent=t.copied}catch(e){$("copy").textContent="—"}};
+setPool();fresh();texts();
+}
+</script>
+</body>
+</html>
