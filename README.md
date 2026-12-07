@@ -1,6 +1,6 @@
 # Until You're Human
 
-**Play: https://ishi-works.github.io/ningen-ni-naru-made/**
+**Play: https://ishiworks.net/ningen-ni-naru-made/**
 
 You are reborn as a random animal, drawn in proportion to how many of each live on Earth. Live its life, die, and draw again, until you are finally born human.
 
