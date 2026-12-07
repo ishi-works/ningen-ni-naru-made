@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ishi-works.github.io/ningen-ni-naru-made/sitemap.xml

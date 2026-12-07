@@ -6,6 +6,14 @@
 <title>人間になるまで</title>
 <meta name="description" content="地球にいる動物の数の割合でくじを引き、その生き物の一生を生きる。人間に生まれるまで何回生まれ変わる？ 日本語・한국어・中文・English">
 <link rel="canonical" href="https://ishi-works.github.io/ningen-ni-naru-made/">
+<link rel="alternate" hreflang="ja" href="https://ishi-works.github.io/ningen-ni-naru-made/">
+<link rel="alternate" hreflang="ko" href="https://ishi-works.github.io/ningen-ni-naru-made/?lang=ko">
+<link rel="alternate" hreflang="zh-Hans" href="https://ishi-works.github.io/ningen-ni-naru-made/?lang=zh">
+<link rel="alternate" hreflang="en" href="https://ishi-works.github.io/ningen-ni-naru-made/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ishi-works.github.io/ningen-ni-naru-made/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#10291f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "人間になるまで", "alternateName": ["Until You're Human", "사람이 될 때까지", "直到投胎成人"], "url": "https://ishi-works.github.io/ningen-ni-naru-made/", "description": "地球にいる動物の数の割合でくじを引き、生まれた生き物の一生を生きるブラウザゲーム。人間に生まれるまで生まれ変わりを続けます。", "applicationCategory": "GameApplication", "genre": "シミュレーション", "operatingSystem": "Any", "inLanguage": ["ja", "ko", "zh", "en"], "image": "https://ishi-works.github.io/ningen-ni-naru-made/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "author": {"@type": "Organization", "name": "ishi-works"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ishi-works.github.io/ningen-ni-naru-made/">
 <meta property="og:title" content="人間になるまで｜人間に生まれる確率は1/29億">
@@ -66,6 +74,7 @@ button:disabled{opacity:.45;cursor:default}
 .st span:first-child{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .story{min-height:3.4em;font-size:17px;margin:6px 0 4px}
 .lived{color:var(--mute);font-size:14px;margin:0}
+nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13px;margin:6px auto 30px;max-width:900px;padding:0 16px}nav.links a{color:var(--mute)}
 .llog{list-style:none;margin:12px 0 0;padding:0;max-height:260px;overflow-y:auto;border-top:1px solid var(--bg3)}
 .llog li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--bg3);font-size:14px}
 .llog li b{color:var(--gold);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -121,7 +130,7 @@ button:disabled{opacity:.45;cursor:default}
 <header>
   <div>
     <h1 id="t1">人間になるまで</h1>
-    <p class="sub" id="t2"></p>
+    <p class="sub" id="t2">地球にいる動物の数の割合でくじを引き、生まれた生き物の一生を生きます。死ぬとまた次の生へ。人間に生まれるまで、それを続けます。</p>
   </div>
   <div class="tools">
     <span class="langs" role="group" aria-label="Language"><button data-l="ja" lang="ja">日本語</button><button data-l="ko" lang="ko">한국어</button><button data-l="zh" lang="zh-CN">中文</button><button data-l="en" lang="en">English</button></span>
@@ -170,7 +179,8 @@ button:disabled{opacity:.45;cursor:default}
   <p class="note" id="rn"></p>
   <div class="chips" id="chips"></div>
 </section>
-<p class="foot" id="foot"></p>
+<p class="foot" id="foot">数はすべておおよその推定値です。アリ（約2京：2022年 PNAS）、鳥の種ごとの数（2021年 PNAS）、家畜（FAO）、人間（国連）は研究にもとづく値です。ブタ・ヒツジは国ごとの頭数（FAO）、ウシは品種や地域ごとの頭数の目安です。深海の魚は海の面積の割合で分けています。アリ・ミツバチ・シロアリ以外の昆虫全体（約10¹⁹）は、ハエ・カ・ユスリカ・アブラムシ・オサムシに均等に分けた目安です。シロアリは1996年の推計（約2.4×10¹⁷）です。ダニ・トビムシ・カイアシ類・ミジンコ・ワムシ・クマムシは桁の目安、ヨコエソとハダカイワシは深海の魚の推計で、研究により幅があります。ペルーカタクチイワシは資源量（約1000万トン）からの概算、メキシコオヒキコウモリは米国の大集団の推計（約1億匹）です。ネズミは種ごとの世界の推計がないため、野生のネズミ全体の粗い値（約430億）を5種に均等に分けています。線虫は数が多すぎて線虫ばかり出てしまうため、あえて外しました。細菌などの本当の微生物も、数が桁違い（約10³⁰）でほかの生き物が出なくなるため入れていません。ダイオウグソクムシのように世界の個体数の推定がない生き物も入れていません。犬種・猫種は、世界の犬の約75%が放し飼いや野良という推定を前提に、飼い犬・飼い猫の分を日本（JKC）や米国の人気順で分けた目安です。犬種ごとの寿命は英国の2024年の研究（寿命の中央値）にもとづきます。一生の流れは、それぞれの生き物の代表的な成長と生存率をもとに単純化したものです。写真は Wikipedia（Wikimedia Commons）から読み込んでいます。コウモリ（約870億）と野鳥（約500億）はグループ全体の推計で、どの種になるかは代表的な種から選んでいます（野鳥は種ごとの推計数に比例、コウモリは4種に均等）。地域は、その生き物が多く住む・飼われている地域から選んだ目安です。</p>
+<nav class="links" id="links"><a href="about.html" id="na">遊び方と仕組み</a><a href="data.html" id="nd">生き物の数と出典</a><a href="privacy.html" id="np">プライバシーポリシー</a><a href="contact.html" id="nc">運営者・お問い合わせ</a></nav>
 </div>
 <script>
 {
@@ -483,7 +493,7 @@ const T={
   U:[[1e18," quintillion"],[1e15," quadrillion"],[1e12," trillion"],[1e9," billion"],[1e6," million"]]}};
 const $=id=>document.getElementById(id),R=Math.random;
 const bat=w=>{const c=w.replace(/[)\s]+$/,"").slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?(c-0xAC00)%28>0:false};
-let L="ja";{let p="";try{p=localStorage.getItem("nnm-lang")||""}catch(e){}if(!T[p]){const n=(navigator.language||"").toLowerCase();p=n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":n.startsWith("zh")?"zh":"en"}L=p}
+let L="ja";{let p=new URLSearchParams(location.search).get("lang")||"";if(!T[p])try{p=localStorage.getItem("nnm-lang")||""}catch(e){}if(!T[p]){const n=(navigator.language||"").toLowerCase();p=n.startsWith("ja")?"ja":n.startsWith("ko")?"ko":n.startsWith("zh")?"zh":"en"}L=p}
 const tx=()=>T[L],nm=s=>s.g?GR[s.g].n[L]:s.n[L],un=s=>s.g||s.id,upop=k=>pool.reduce((a,s)=>a+(un(s)===k?s.pop:0),0),SUP="⁰¹²³⁴⁵⁶⁷⁸⁹";
 function big(n){for(const[v,k]of tx().U)if(n>=v){if(k==="e"){const e=Math.floor(Math.log10(n)),m=n/10**e;return`${m.toFixed(1).replace(/\.0$/,"")}×10${String(e).split("").map(d=>SUP[d]).join("")}`}const x=n/v;return(x>=100?Math.round(x).toLocaleString("en"):x>=10?x.toFixed(0):x.toFixed(1).replace(/\.0$/,""))+k}return Math.round(n).toLocaleString("en")}
 function pr(p){return p>=.01?(p*100).toFixed(p>=.1?0:1)+"%":"1/"+big(1/p)}
@@ -506,7 +516,8 @@ function head(){const t=tx();$("count").innerHTML=G.n?t.lifeN(big(G.n)):"";$("li
 const cname=c=>c[LI[L]];
 // story is kept as a key so a language switch can redraw it
 function storyText(){const t=tx(),k=G.story;if(!k)return G.n?"":t.ready;if(k[0]==="st"){const s=S.find(x=>x.id===k[1]);return s.tt[L][k[2]][k[3]]}if(k[0]==="hum")return t.hum(cname(G.human.c),G.human.age);if(k[0]==="fast")return t.fast(big(k[1]));return""}
-function texts(){const t=tx();document.documentElement.lang=L==="zh"?"zh-CN":L;document.title=t.t1;
+function texts(){const t=tx();document.documentElement.lang=L==="zh"?"zh-CN":L;document.title=t.t1;{const m=document.querySelector('meta[name="description"]');if(m)m.content=t.t2}
+  {const nl=NAVL[L];["na","nd","np","nc"].forEach((id,i)=>$(id).textContent=nl[i])}
   for(const k of["t1","t2","lt","ln","rt","rn","foot"])$(k).textContent=t[k];
   $("mode").innerHTML=`<option value="2">${t.m2}</option><option value="1">${t.m1}</option><option value="0">${t.m0}</option>`;$("mode").value=String(mode);
   $("next").textContent=G.n?t.next:t.start;$("auto").textContent=autoOn?t.stop:t.auto;$("skip").textContent=t.skip;$("again").textContent=t.again;$("copy").textContent=t.copy;
@@ -518,6 +529,8 @@ function texts(){const t=tx();document.documentElement.lang=L==="zh"?"zh-CN":L;d
   else{$("sp").textContent="?";$("sub").innerHTML="";$("odds").textContent=`${t.hum2}${pr(HUM.pop/W)}`;$("stages").innerHTML=""}
   $("story").textContent=storyText();drawLog();head();rows();chips();if(G.done)ending();if(busy)$("next").textContent=t.ff}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// footer links: the pages themselves are in Japanese
+const NAVL={ja:["遊び方と仕組み","生き物の数と出典","プライバシーポリシー","運営者・お問い合わせ"],ko:["게임 방법과 원리(일본어)","생물 수와 출처(일본어)","개인정보 처리방침(일본어)","운영자·문의(일본어)"],zh:["玩法与原理（日语）","生物数量与出处（日语）","隐私政策（日语）","运营者·联系（日语）"],en:["How it works (Japanese)","Animal counts & sources (Japanese)","Privacy policy (Japanese)","About & contact (Japanese)"]};
 // photos: the creature's lead image from English Wikipedia (Wikimedia Commons); author and licence are on the linked page
 const WIKI={"ins": "Housefly", "ant": "Ant", "bee": "Western honey bee", "kri": "Antarctic krill", "cop": "Calanus finmarchicus", "mite": "Oribatida", "spr": "Isotomidae", "anc": "Peruvian anchoveta", "bri": "Cyclothone", "lan": "Lanternfish", "mam": "House mouse", "bat": "Mexican free-tailed bat", "spa": "House sparrow", "sta": "Common starling", "swa": "Barn swallow", "hol": "Horned lark", "rbg": "Ring-billed gull", "glg": "Glaucous gull", "kit": "Black-legged kittiwake", "sot": "Sooty tern", "chb": "Broiler", "chl": "Chicken", "cow": "Nelore", "shp": "Sheep", "pig": "Domestic pig", "dog": "Free-ranging dog", "cat": "Cat", "ele": "African bush elephant", "blw": "Blue whale", "lion": "Lion", "tig": "Tiger", "pan": "Giant panda", "lab": "Labrador Retriever", "frb": "French Bulldog", "gol": "Golden Retriever", "gsd": "German Shepherd", "tpd": "Toy Poodle", "chi": "Chihuahua (dog breed)", "dac": "Dachshund", "bea": "Beagle", "shz": "Shih Tzu", "pom": "Pomeranian dog", "yor": "Yorkshire Terrier", "mal": "Maltese dog", "shi": "Shiba Inu", "mxd": "Mixed-breed dog", "scf": "Scottish Fold", "mun": "Munchkin cat", "rag": "Ragdoll", "mco": "Maine Coon", "bsh": "British Shorthair", "per": "Persian cat", "ash": "American Shorthair", "sia": "Siamese cat", "rat": "Brown rat", "blr": "Black rat", "wdm": "Wood mouse", "drm": "Peromyscus maniculatus", "mos": "Mosquito", "mid": "Chironomidae", "aph": "Aphid", "gbt": "Ground beetle", "ter": "Termite", "dap": "Daphnia", "rot": "Bdelloidea", "tar": "Tardigrade", "ang": "Aberdeen Angus", "wag": "Japanese Black", "hst": "Holstein Friesian cattle", "zeb": "Zebu", "zeb2": "Sanga cattle", "yel": "Zebu", "pg2": "Domestic pig", "pg3": "Domestic pig", "pg4": "Domestic pig", "pg5": "Domestic pig", "sh2": "Sheep", "sh3": "Merino", "sh4": "Sheep", "sh5": "Sheep", "lana": "Lanternfish", "lani": "Lanternfish", "lans": "Lanternfish", "bria": "Cyclothone", "brii": "Cyclothone", "bris": "Cyclothone", "mt2": "Trombidiformes", "mt3": "Mesostigmata", "sp2": "Entomobryidae", "sp3": "Sminthuridae", "rt2": "Brachionus", "cp2": "Oithona", "bt2": "Japanese pipistrelle", "bt3": "Common pipistrelle", "bt4": "Little brown bat"},picCache={};
 const linkCache={};
@@ -616,7 +629,7 @@ $("next").onclick=()=>{if(busy){ff=true;return}live()};$("skip").onclick=skip;
 $("auto").onclick=()=>{if(G.done)return;autoOn=!autoOn;$("auto").textContent=autoOn?tx().stop:tx().auto;if(autoOn&&!busy)live();if(!autoOn)clearTimeout(timer)};
 $("again").onclick=()=>{reset();scrollTo({top:0})};
 $("mode").onchange=e=>{mode=+e.target.value;reset()};
-for(const b of document.querySelectorAll(".langs button"))b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("nnm-lang",L)}catch(e){}texts()};
+for(const b of document.querySelectorAll(".langs button"))b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("nnm-lang",L)}catch(e){}try{const u=new URL(location.href);if(L==="ja")u.searchParams.delete("lang");else u.searchParams.set("lang",L);history.replaceState(null,"",u)}catch(e){}texts()};
 $("copy").onclick=async()=>{const t=tx();try{await navigator.clipboard.writeText(shareText()+"\n"+SHARE_URL);$("copy").textContent=t.copied}catch(e){$("copy").textContent="—"}};
 setPool();fresh();texts();
 }
