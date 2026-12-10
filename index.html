@@ -125,7 +125,7 @@ nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-s
 @media(max-width:420px){.row{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.6em;gap:6px}.st{grid-template-columns:5.2em minmax(0,1fr)}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRWCQLC3NX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){try{var k="iw_notrack",q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem(k,"1");if(/[?&]notrack=0/.test(q))localStorage.removeItem(k);if(location.hostname!=="ishiworks.net"||localStorage.getItem(k)==="1")window["ga-disable-G-WRWCQLC3NX"]=true}catch(e){}})();gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -585,7 +585,7 @@ function drawLog(){const el=$("llog");if(!el||!G)return;const t=tx();
 function grow(el,w,ms){return new Promise(res=>{const t0=performance.now();
   const f=now=>{const p=ff?1:Math.min(1,(now-t0)/ms);el.style.width=(w*p)+"%";if(p<1)setTimeout(()=>f(performance.now()),16);else res()};f(t0)})}
 async function live(){
-  if(busy||G.done)return;busy=true;ff=false;$("skip").disabled=true;
+  if(busy||G.done)return;if(!G.n)gtag("event","game_start",{game:"ningen",lang:L});busy=true;ff=false;$("skip").disabled=true;
   const s=draw1(),fast=autoOn;G.n++;G.cur=s.id;G.reg=pickReg(s);G.tally[un(s)]=(G.tally[un(s)]||0)+1;if(!G.first)G.first=s;G.lastLived=0;G.story="";G.log=[];
   $("sp").className="sp"+(s.id==="hum"?" human":"");void $("sp").offsetWidth;
   if(s.id==="hum"){G.chips.push(1);$("next").disabled=true;texts();return human()}
@@ -613,7 +613,7 @@ function subText(s){if(!s||s.id==="hum")return"";const t=tx(),out=[],c=L==="ja"|
 function human(){
   let r=R()*HC.reduce((a,c)=>a+c[4],0),c=HC[0];for(const x of HC){r-=x[4];if(r<0){c=x;break}}
   const age=R()<c[6]/1000?0:Math.max(1,Math.min(105,Math.round(c[5]+4+gauss()*13)));
-  G.human={c,age};G.done=true;G.story=["hum"];autoOn=false;clearTimeout(timer);busy=false;
+  G.human={c,age};G.done=true;gtag("event","game_complete",{game:"ningen",lang:L,lives:G.n});G.story=["hum"];autoOn=false;clearTimeout(timer);busy=false;
   $("stages").innerHTML="";$("next").disabled=$("skip").disabled=true;
   try{const b=JSON.parse(localStorage.getItem("nnm-best")||"null");if(!b||G.n<b)localStorage.setItem("nnm-best",JSON.stringify(G.n))}catch(e){}
   texts();$("end").scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -646,7 +646,7 @@ function ending(){const t=tx(),h=G.human;$("end").style.display="block";$("eh").
   $("sns").innerHTML=ORDER[L].map(k=>{const s=SNS.find(x=>x[0]===k);return`<a data-s="${k}" target="_blank" rel="noopener" href="${s[2](txt,SHARE_URL).replace(/"/g,"&quot;")}">${s[1]}</a>`}).join("");
   card()}
 function skip(){
-  if(busy||G.done)return;const hp=HUM.pop/W;
+  if(busy||G.done)return;if(!G.n)gtag("event","game_start",{game:"ningen",lang:L});const hp=HUM.pop/W;
   const n=Math.max(1,Math.ceil(Math.log(1-R())/Math.log(1-hp)))-1;
   if(n>0){const others=pool.filter(s=>s.id!=="hum"),Wo=W-HUM.pop;let bigS=others[0];
     const add=others.map(s=>{if(s.pop>bigS.pop)bigS=s;return[s,pois(n*s.pop/Wo)]});
@@ -662,7 +662,8 @@ $("auto").onclick=()=>{if(G.done)return;autoOn=!autoOn;$("auto").textContent=aut
 $("again").onclick=()=>{reset();scrollTo({top:0})};
 $("mode").onchange=e=>{mode=+e.target.value;reset()};
 for(const b of document.querySelectorAll(".langs button"))b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("nnm-lang",L)}catch(e){}try{const u=new URL(location.href);if(L==="ja")u.searchParams.delete("lang");else u.searchParams.set("lang",L);history.replaceState(null,"",u)}catch(e){}texts()};
-$("copy").onclick=async()=>{const t=tx();try{await navigator.clipboard.writeText(shareText()+"\n"+SHARE_URL);$("copy").textContent=t.copied}catch(e){$("copy").textContent="—"}};
+$("sns").addEventListener("click",e=>{const a=e.target.closest("a[data-s]");if(a)gtag("event","share",{game:"ningen",method:a.dataset.s})});
+$("copy").onclick=async()=>{const t=tx();gtag("event","share",{game:"ningen",method:"copy"});try{await navigator.clipboard.writeText(shareText()+"\n"+SHARE_URL);$("copy").textContent=t.copied}catch(e){$("copy").textContent="—"}};
 setPool();fresh();texts();
 }
 </script>
